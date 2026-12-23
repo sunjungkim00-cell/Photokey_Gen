@@ -692,8 +692,8 @@ def main(process,date):
                 f.write("%s.gds\t%s\t%s\t0\t0\t%s\t%s\t%s\t%s\n" %(top,over+'_'+overty,top,x_max,y_max,brx_hot,y_hot))
             else:
                 f.write("%s.gds\t%s\t%s\t0\t0\t%s\t%s\t%s\t%s\n" %(top,over+'_'+overty,top,x_max,y_max,x_hot,y_hot))
-
-    if (OVERTYPE == 1 or OVERTYPE == 2 or OVERTYPE == 7) and os.path.isfile(OVERLAYB_01) == True:
+    #if (OVERTYPE == 1 or OVERTYPE == 2 or OVERTYPE == 7) and os.path.isfile(OVERLAYB_01) == True:
+    if os.path.isfile(OVERLAYB_01) == True:
     ## OVERLAY_BSI
         blblib = gdstk.Library()                    #BSI_BL_LIB
         brblib = gdstk.Library()                    #BSI_BR_LIB
