@@ -1552,7 +1552,7 @@ def main(process,date):
                     old_name_ul = PRI+"_"+KEY_TYPE+"_"+OUTLAYER+"_"+INLAYER+"_UL"
                     old_name_ur = PRI+"_"+KEY_TYPE+"_"+OUTLAYER+"_"+INLAYER+"_UR"
 
-                    def remove_cell_recursive_multi_lib(libs, cell_name, visited=None):
+                    def remove_cell_recursive_multi_lib(libs,cell_name,visited=None):
                         if visited is None:
                             visited = set()
                         if cell_name in visited:
@@ -1570,7 +1570,7 @@ def main(process,date):
                             if target_cell is not None:
                                 # 하위 참조 cell 재귀 삭제
                                 for ref in target_cell.references:
-                                    remove_cell_recursive_multi_lib(libs, ref.cell.name, visited)
+                                    remove_cell_recursive_multi_lib(libs,ref.cell.name,visited)
                                 # 참조, 폴리곤, 경로 클리어
                                 target_cell.references.clear()
                                 target_cell.polygons.clear()
@@ -1589,6 +1589,16 @@ def main(process,date):
                     remove_cell_recursive_multi_lib(libs, old_name_lr, visited=set())
                     remove_cell_recursive_multi_lib(libs, old_name_ul, visited=set())
                     remove_cell_recursive_multi_lib(libs, old_name_ur, visited=set())
+                    # top-level cell에서 해당 Reference 제거 (예시)
+                    def remove_reference_from_top_cell(top_cell,cell_names_to_remove):
+                        refs_to_remove = [ref for ref in top_cell.references if ref.cell.name in cell_names_to_remove]
+                        for ref in refs_to_remove:
+                            top_cell.references.remove(ref)
+                    cell_names = [old_name_ll,old_name_lr,old_name_ul,old_name_ur]
+                    remove_reference_from_top_cell(ll_t,cell_names)
+                    remove_reference_from_top_cell(lr_t,cell_names)
+                    remove_reference_from_top_cell(ul_t,cell_names)
+                    remove_reference_from_top_cell(ur_t,cell_names)
 
                     # flattern_layers_merge
                     def union_polygons(polygons):
@@ -1688,11 +1698,12 @@ def main(process,date):
 
                 if i == 0:  
                     pro_bak = pro_now
-                    ll_t.add(gdstk.Reference(ll,(0,0)))
-                    lr_t.add(gdstk.Reference(lr,(0,0)))
-                    ul_t.add(gdstk.Reference(ul,(0,0)))
-                    ur_t.add(gdstk.Reference(ur,(0,0)))
-                    if int(PRIORITY) != 9 and int(PRIORITY) != 10:
+                    if int(PRIORITY) == 9 or int(PRIORITY) == 10:
+                        ll_t.add(gdstk.Reference(new_ll,(0,0)))
+                        lr_t.add(gdstk.Reference(new_lr,(0,0)))
+                        ul_t.add(gdstk.Reference(new_ul,(0,0)))
+                        ur_t.add(gdstk.Reference(new_ur,(0,0)))
+                    else:
                         ll_t.add(gdstk.Reference(ll,(0,0)))
                         lr_t.add(gdstk.Reference(lr,(0,0)))
                         ul_t.add(gdstk.Reference(ul,(0,0)))
@@ -1716,15 +1727,21 @@ def main(process,date):
                         lr_t.add(gdstk.Reference(new_lr,(0,rect_y)))
                         ul_t.add(gdstk.Reference(new_ul,(0,rect_y)))
                         ur_t.add(gdstk.Reference(new_ur,(0,rect_y)))
-                    ll_t.add(gdstk.Reference(ll,(0,rect_y)))
-                    lr_t.add(gdstk.Reference(lr,(0,rect_y)))
-                    ul_t.add(gdstk.Reference(ul,(0,rect_y)))
-                    ur_t.add(gdstk.Reference(ur,(0,rect_y)))
-                    if int(PRIORITY) != 9 and int(PRIORITY) != 10:
+                    else:
                         ll_t.add(gdstk.Reference(ll,(0,rect_y)))
                         lr_t.add(gdstk.Reference(lr,(0,rect_y)))
                         ul_t.add(gdstk.Reference(ul,(0,rect_y)))
                         ur_t.add(gdstk.Reference(ur,(0,rect_y)))
+
+                        ll_t.add(gdstk.Reference(ll,(0,rect_y)))
+                        lr_t.add(gdstk.Reference(lr,(0,rect_y)))
+                        ul_t.add(gdstk.Reference(ul,(0,rect_y)))
+                        ur_t.add(gdstk.Reference(ur,(0,rect_y)))
+                    #if int(PRIORITY) != 9 and int(PRIORITY) != 10:
+                    #    ll_t.add(gdstk.Reference(ll,(0,rect_y)))
+                    #    lr_t.add(gdstk.Reference(lr,(0,rect_y)))
+                    #    ul_t.add(gdstk.Reference(ul,(0,rect_y)))
+                    #    ur_t.add(gdstk.Reference(ur,(0,rect_y)))
             output_name1 = './fab2/f2_gdsout/'+key_name+'/'+ll_top_cell+'.gds'
             output_name2 = './fab2/f2_gdsout/'+key_name+'/'+lr_top_cell+'.gds'
             output_name3 = './fab2/f2_gdsout/'+key_name+'/'+ul_top_cell+'.gds'
