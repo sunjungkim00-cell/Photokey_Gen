@@ -1581,6 +1581,10 @@ def main(process,date):
                         return deleted
                     libs = [lllib, lrlib, ullib, urlib]
                     # 기존 cell 및 하위 참조 삭제
+                    lllib.add(ll)
+                    lrlib.add(lr)
+                    ullib.add(ul)
+                    urlib.add(ur)
                     remove_cell_recursive_multi_lib(libs, old_name_ll, visited=set())
                     remove_cell_recursive_multi_lib(libs, old_name_lr, visited=set())
                     remove_cell_recursive_multi_lib(libs, old_name_ul, visited=set())
@@ -1688,6 +1692,11 @@ def main(process,date):
                     lr_t.add(gdstk.Reference(lr,(0,0)))
                     ul_t.add(gdstk.Reference(ul,(0,0)))
                     ur_t.add(gdstk.Reference(ur,(0,0)))
+                    if int(PRIORITY) != 9 and int(PRIORITY) != 10:
+                        ll_t.add(gdstk.Reference(ll,(0,0)))
+                        lr_t.add(gdstk.Reference(lr,(0,0)))
+                        ul_t.add(gdstk.Reference(ul,(0,0)))
+                        ur_t.add(gdstk.Reference(ur,(0,0)))
                     x_hot = float(bar_xy)/2       # External_X_hotspot
                     y_hot = txt_y+float(bar_xy)/2 # External_Y_hotspot
                     x_max = float(bar_xy)+txt_y   # External_X_Max
@@ -1711,6 +1720,11 @@ def main(process,date):
                     lr_t.add(gdstk.Reference(lr,(0,rect_y)))
                     ul_t.add(gdstk.Reference(ul,(0,rect_y)))
                     ur_t.add(gdstk.Reference(ur,(0,rect_y)))
+                    if int(PRIORITY) != 9 and int(PRIORITY) != 10:
+                        ll_t.add(gdstk.Reference(ll,(0,rect_y)))
+                        lr_t.add(gdstk.Reference(lr,(0,rect_y)))
+                        ul_t.add(gdstk.Reference(ul,(0,rect_y)))
+                        ur_t.add(gdstk.Reference(ur,(0,rect_y)))
             output_name1 = './fab2/f2_gdsout/'+key_name+'/'+ll_top_cell+'.gds'
             output_name2 = './fab2/f2_gdsout/'+key_name+'/'+lr_top_cell+'.gds'
             output_name3 = './fab2/f2_gdsout/'+key_name+'/'+ul_top_cell+'.gds'
